@@ -33,9 +33,6 @@ const base_prompt = readFileContent('base_prompt.txt');
 const simple_prompt = readFileContent('simple_prompt.txt');
 const detail_prompt = readFileContent('detail_prompt.txt');
 
-// Read model list
-const model_list = readFileLines('model_list.txt');
-
 // Read dictionary CSV
 // Basic CSV parsing: assumes no commas within quoted fields
 const dictCsvContent = readFileContent('dic.csv');
@@ -80,7 +77,6 @@ const jsonData = {
     simple_prompt,
     detail_prompt,
     dict,           // Array of {cn, en} objects
-    model_list,     // Array of strings
     one_shot        // Array of {cn, en} objects
 };
 

@@ -1,9 +1,9 @@
 import { atom, useRecoilState } from 'recoil';
-import { OpenRouterModel } from './filterModels';
+import { MODELS, OpenRouterModel } from './filterModels';
 
 const modelsStateAtom = atom<OpenRouterModel[]>({
   key: 'modelsState',
-  default: [],
+  default: MODELS,
 });
 
 export const useModelsState = () => {

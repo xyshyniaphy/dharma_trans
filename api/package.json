@@ -7,10 +7,10 @@
     "dev": "wrangler dev"
   },
   "dependencies": {
-    "openai": "^4.91.0",
-    "papaparse": "^5.4.1"
+    "openai": "^7.82.1",
+    "papaparse": "^5.7.2"
   },
   "devDependencies": {
-    "wrangler": "^4.10.0"
+    "wrangler": "^4.177.0"
   }
 }

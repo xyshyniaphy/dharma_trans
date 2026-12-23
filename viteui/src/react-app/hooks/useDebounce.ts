@@ -40,7 +40,7 @@ export function useDebouncedCallback<A extends any[]>(
     delay: number
 ): (...args: A) => void {
     // Corrected implementation using useRef
-    const timeoutIdRef = React.useRef<NodeJS.Timeout | null>(null);
+    const timeoutIdRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
     const memoizedCallback = useCallback(callback, [callback]); // Memoize the original callback
 
     const debouncedCallback = useCallback(

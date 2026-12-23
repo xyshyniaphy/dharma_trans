@@ -1,10 +1,9 @@
 name = "dharma-trans-api"
 main = "src/index.js"
 compatibility_date = "2024-04-16"
+account_id = "f501c910ce2eed0d3ccd76e643ef0d98"
 
-
-
-routes = [{ pattern = "t.hdcx.site/rapi/*", zone_name = "hdcx.site" }, { pattern = "t.198066.xyz/rapi/*", zone_name = "198066.xyz" }]
+routes = [{ pattern = "t.198066.xyz/rapi/*", zone_name = "198066.xyz" }]
 
 
 [[r2_buckets]]

@@ -4,17 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { Modal, Button, Form } from 'react-bootstrap';
 
 import DictViewer from './DictViewer'; // Import the new component
-import { fetchAndFilterModels } from './hooks/filterModels';
-import { useModelsState } from './hooks/modelsHook';
 import { useDTConfig } from './hooks/configHook';
 import { useTranslatorStatus } from './hooks/useTranslatorStatus';
 
 interface ConfigProps {
     clearTopics: () => Promise<void>;
 }
-
-//models list is static, no need to reload
-let loadedModels = false;
 
 const Config: React.FC<ConfigProps> = ({ clearTopics }) => {
 
@@ -23,7 +18,6 @@ const Config: React.FC<ConfigProps> = ({ clearTopics }) => {
     const { explain, apiKey  } = config;
 
     const [tempApiKey, setTempApiKey] = useState(apiKey);
-    const [, setModels] = useModelsState(); // setModels is used to load the models list
     const [showDictViewer, setShowDictViewer] = useState(false); // State for DictViewer modal
 
     const [{ showConfigModal }, updateStatus] = useTranslatorStatus();
@@ -84,14 +78,6 @@ const Config: React.FC<ConfigProps> = ({ clearTopics }) => {
     //         reader.readAsText(file);
     //     }
     // };
-
-  //do not add dependency to useEffect
-    //assume user will paste api key
-    useEffect(() => {
-        if(loadedModels) return;
-        loadedModels=true;
-        fetchAndFilterModels().then(setModels);
-    }, []);
 
     const handleTempApiKeyChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const newKey = event.target.value;

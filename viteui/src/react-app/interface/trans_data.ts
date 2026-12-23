@@ -16,6 +16,6 @@ export interface TransData {
     simple_prompt: string;  // Simple prompt text
     detail_prompt: string;  // Detail prompt text
     dict: DictEntry[];      // Array of dictionary entries
-    model_list: string[];   // Array of model names
+    model_list?: string[];  // Deprecated: models are now embedded in filterModels.ts
     one_shot: OneShotEntry[]; // Array of one-shot translation examples
 } 
