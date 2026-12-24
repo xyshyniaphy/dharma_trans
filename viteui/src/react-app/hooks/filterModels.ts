@@ -30,13 +30,15 @@ interface OpenRouterModel {
 }
 
 // Model config is embedded in source on purpose — no external config file.
-// Catalog verified against OpenRouter on 2026-12-24 (prices are per-token strings,
-// same format the OpenRouter /models API returns, consumed by interface/price.ts).
+// FREE-ONLY set, verified against the live OpenRouter catalog on 2026-12-24
+// (prices are per-token strings, same format the OpenRouter /models API returns,
+// consumed by interface/price.ts). All three force reasoning on; the app already
+// renders delta.reasoning into the thinking panel.
 const MODELS: OpenRouterModel[] = [
     {
         id: 'prime-intellect/intellect-4:free',
         name: 'Intellect-4 (free)',
-        description: 'Open-weight 284B MoE (13B active), 1M context. Free tier.',
+        description: 'Open-weight 284B MoE (13B active), 1M context. Strongest free model.',
         created: 1760000000,
         context_length: 1048576,
         architecture: { modality: 'text->text', input_modalities: ['text'], output_modalities: ['text'], tokenizer: 'Other', instruct_type: null },
@@ -45,47 +47,25 @@ const MODELS: OpenRouterModel[] = [
         per_request_limits: null,
     },
     {
-        id: 'deepseek/deepseek-v4.1-flash-1214',
-        name: 'DeepSeek V4.1 Flash',
-        description: 'DeepSeek flagship flash class. Strong zh<->en. $0.02/M prompt, $0.10/M completion.',
-        created: 1765000000,
-        context_length: 1048576,
+        id: '~recursive/flint-latest:free',
+        name: 'Flint Latest (free)',
+        description: 'Rolling alias to the newest Recursive Flint release, 262K context.',
+        created: 1766000000,
+        context_length: 262144,
         architecture: { modality: 'text->text', input_modalities: ['text'], output_modalities: ['text'], tokenizer: 'Other', instruct_type: null },
-        pricing: { prompt: '0.00000002', completion: '0.0000001', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
-        top_provider: { context_length: 1048576, max_completion_tokens: 65536, is_moderated: false },
+        pricing: { prompt: '0', completion: '0', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
+        top_provider: { context_length: 262144, max_completion_tokens: 65536, is_moderated: false },
         per_request_limits: null,
     },
     {
-        id: 'qwen/qwen4-35b-a3b',
-        name: 'Qwen4 35B A3B',
-        description: 'Qwen4 MoE (3B active), 1M context. Strong Chinese. $0.02/M prompt, $0.15/M completion.',
-        created: 1764000000,
-        context_length: 1048576,
-        architecture: { modality: 'text->text', input_modalities: ['text'], output_modalities: ['text'], tokenizer: 'Other', instruct_type: null },
-        pricing: { prompt: '0.00000002', completion: '0.00000015', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
-        top_provider: { context_length: 1048576, max_completion_tokens: 65536, is_moderated: false },
-        per_request_limits: null,
-    },
-    {
-        id: 'mistralai/mistral-5-nano',
-        name: 'Mistral 5 Nano',
-        description: 'Cheapest Mistral 5 tier. Fast all-rounder. $0.042/M prompt, $0.12/M completion.',
-        created: 1763000000,
-        context_length: 1048576,
-        architecture: { modality: 'text->text', input_modalities: ['text'], output_modalities: ['text'], tokenizer: 'Other', instruct_type: null },
-        pricing: { prompt: '0.000000042', completion: '0.00000012', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
-        top_provider: { context_length: 1048576, max_completion_tokens: 65536, is_moderated: false },
-        per_request_limits: null,
-    },
-    {
-        id: '~moonshotai/kimi-pro-latest',
-        name: 'Kimi Pro (latest)',
-        description: 'MoonshotAI Kimi Pro router (kimi-k3.1-pro). Cheap prompts. $0.30/M prompt, $8/M completion.',
+        id: 'recursive/flint-v1.1:free',
+        name: 'Flint 1.1 (free)',
+        description: 'Recursive Flint 1.1, 40B MoE (2.5B active), 262K context, pinned version.',
         created: 1765500000,
-        context_length: 1048576,
+        context_length: 262144,
         architecture: { modality: 'text->text', input_modalities: ['text'], output_modalities: ['text'], tokenizer: 'Other', instruct_type: null },
-        pricing: { prompt: '0.0000003', completion: '0.000008', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
-        top_provider: { context_length: 1048576, max_completion_tokens: 65536, is_moderated: false },
+        pricing: { prompt: '0', completion: '0', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
+        top_provider: { context_length: 262144, max_completion_tokens: 65536, is_moderated: false },
         per_request_limits: null,
     },
 ];
