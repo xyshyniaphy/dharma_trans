@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-import { useRecoilState } from 'recoil';
-import { atom } from 'recoil';
+import { atom, useAtom } from 'jotai';
 import { MODELS } from './filterModels';
 
 // Define Theme type here or import from a shared types file if available
@@ -17,8 +16,6 @@ export interface DT_CONFIG {
 }
 
 const configAtom = atom<DT_CONFIG>({
-  key: 'configState',
-  default: {
     explain: false,
     apiKey: '',
     // selectedModel: 'deepseek/deepseek-chat-v3-0324:free', // Removed default
@@ -26,12 +23,11 @@ const configAtom = atom<DT_CONFIG>({
     topicId: '',
     theme: 'dark', // Default theme added
     showLeftPanel: true // Default showLeftPanel added
-  }
 });
 
 let configLoaded = false;
 export const useDTConfig = () => {
-  const [config, setConfig] = useRecoilState(configAtom);
+  const [config, setConfig] = useAtom(configAtom);
 
   const setStoredConfig = (value: string) => {
     try {
@@ -133,7 +129,7 @@ export const useDTConfig = () => {
       console.log('New config state:', updated);
       // Store the updated config to localStorage
       setStoredConfig(JSON.stringify(updated));
-      // Return the new state for Recoil
+      // Return the new state for Jotai
       return updated;
     });
   };

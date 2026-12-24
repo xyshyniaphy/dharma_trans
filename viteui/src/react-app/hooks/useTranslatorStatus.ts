@@ -1,4 +1,4 @@
-import { useRecoilState } from 'recoil';
+import { useAtom } from 'jotai';
 import { translatorStatusState } from '../state/translatorStatusState';
 
 export interface TranslatorStatus {
@@ -10,7 +10,7 @@ export interface TranslatorStatus {
 }
 
 export const useTranslatorStatus = (): [TranslatorStatus, (status: Partial<TranslatorStatus>) => void] => {
-  const [status, setStatus] = useRecoilState(translatorStatusState);
+  const [status, setStatus] = useAtom(translatorStatusState);
 
   const updateStatus = (newStatus: Partial<TranslatorStatus>) => {
     setStatus(prev => ({

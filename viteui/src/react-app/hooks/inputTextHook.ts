@@ -1,9 +1,9 @@
-import { useRecoilState } from 'recoil';
+import { useAtom } from 'jotai';
 import { inputTextState } from '../state/inputTextState';
 
 // I am creating a custom hook to provide a simple interface for components
 // to interact with the shared inputTextState.
 export const useInputText = () => {
-  const [inputText, setInputText] = useRecoilState(inputTextState);
+  const [inputText, setInputText] = useAtom(inputTextState);
   return { inputText, setInputText };
 };

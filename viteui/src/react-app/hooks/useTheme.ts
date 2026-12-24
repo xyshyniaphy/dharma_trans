@@ -1,5 +1,5 @@
 // Removed useEffect import as it's no longer needed for syncing
-// Removed atom, useRecoilState imports
+// Removed atom, useAtom imports
 // Removed useLocalStorage import
 import { useDTConfig, Theme } from './configHook'; // Import useDTConfig and Theme type
 

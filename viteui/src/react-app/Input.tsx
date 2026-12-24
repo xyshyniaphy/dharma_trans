@@ -6,7 +6,7 @@
  * - Display areas for model thinking process and translation results
  * - History management with delete functionality
  */
-// I am replacing the local state management with the new Recoil-based hook
+// I am replacing the local state management with the new Jotai-based hook
 // to synchronize the input text across components.
 import React, { useRef, useEffect } from 'react';
 import { Form, Button } from 'react-bootstrap'; // Removed Dropdown

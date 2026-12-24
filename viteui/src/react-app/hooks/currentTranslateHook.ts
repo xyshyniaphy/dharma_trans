@@ -1,11 +1,10 @@
-import { atom, useRecoilState } from 'recoil';
+import { atom, useAtom } from 'jotai';
 import { Translation } from '../interface/translation_interface';
 
-export const currentTranslate = atom<Translation | undefined>({
-  key: 'currentTranslate',
-  default: undefined,
-});
+export const currentTranslate = atom<Translation | undefined>(
+  undefined,
+);
 
 export const useCurrentTranslate = () => {
-  return useRecoilState(currentTranslate);
+  return useAtom(currentTranslate);
 };

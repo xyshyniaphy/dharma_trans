@@ -7,8 +7,8 @@ import { Translation } from './interface/translation_interface';
 import { faTrash, faCopy, faBrain, faEyeSlash, faSync } from '@fortawesome/free-solid-svg-icons'; // Added icons
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import styles from './TranslateItem.module.css';
-// Import Recoil hook to read state
-import { useRecoilValue } from 'recoil';
+// Import Jotai hook to read state
+import { useAtomValue } from 'jotai';
 // Import the state atom
 import { translatorStatusState } from './state/translatorStatusState';
 // Removed useTranslatorStatus import
@@ -37,7 +37,7 @@ export const TranslateItem: React.FC<TranslateItemProps> = ({
   const markdownRef = useRef(null);
 
   // Get the global state for hiding thinking divs
-  const { hideAllThinkingDiv } = useRecoilValue(translatorStatusState);
+  const { hideAllThinkingDiv } = useAtomValue(translatorStatusState);
 
   // Translation data or defaults
   const out = translation?.output || '';

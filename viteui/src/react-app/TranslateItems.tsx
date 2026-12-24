@@ -9,7 +9,7 @@ import { Table, Button } from "react-bootstrap";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'; // Import FontAwesomeIcon
 import { faFileExcel } from '@fortawesome/free-solid-svg-icons'; // Keep Excel icon, remove cloud download
 import { cleanHtmlForExcel } from "./excel_paste"; // Import the cleaning function
-import { useSetRecoilState } from 'recoil'; // Added useSetRecoilState
+import { useSetAtom } from 'jotai';
 import { translatorStatusState } from './state/translatorStatusState'; // Added import for translatorStatusState
 import styles from './TranslateItem.module.css';
 // Removed useTranslatorStatus import
@@ -54,7 +54,7 @@ export const TranslateItems: React.FC<TranslateItemsProps> = ({
   const [translate, _setTranslate] = useCurrentTranslate(); // Current translation in progress
   const [allChecked, setAllChecked] = useState(true);
   // Get the setter function for translatorStatusState to control global thinking visibility
-  const setTranslatorStatus = useSetRecoilState(translatorStatusState);
+  const setTranslatorStatus = useSetAtom(translatorStatusState);
 
   // Effect to update allChecked state when transHistory changes
   useEffect(() => {

@@ -1,16 +1,12 @@
 import { useEffect, useMemo } from 'react';
-import { useRecoilState } from 'recoil';
-import { atom } from 'recoil';
+import { atom, useAtom } from 'jotai';
 import { Topic } from '../interface/topic_interface';
 import { openDB } from '../utils/db_util';
 import { useDTConfig } from './configHook';
 
 const TOPIC_STORE = 'topics';
 
-export const topicsState = atom<Topic[]>({
-  key: 'topicsState',
-  default: [],
-});
+export const topicsState = atom<Topic[]>([]);
 
 // Function to get a single topic directly from IndexedDB - EXPORTED
 export const getTopicByIdFromDB = (topicId: string): Promise<Topic | undefined> => {
@@ -56,7 +52,7 @@ let topicsInited = false;
 let initingTopic = false;
 
 export function useTopics() {
-  const [topics, setTopics] = useRecoilState(topicsState);
+  const [topics, setTopics] = useAtom(topicsState);
 
   const { config, updateConfig } = useDTConfig();
 

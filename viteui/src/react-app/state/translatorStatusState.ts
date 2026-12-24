@@ -1,4 +1,4 @@
-import { atom } from 'recoil';
+import { atom } from 'jotai';
 // No import needed here as the interface is defined below
 
 // Define the interface for the translator status
@@ -14,13 +14,10 @@ export interface TranslatorStatus {
 
 // Define the state atom for translator status
 export const translatorStatusState = atom<TranslatorStatus>({
-  key: 'translatorStatusState', // Unique identifier for the atom
-  default: {
-    status: '', // Default status message
-    isProcessing: false, // Default processing state
-    showConfigModal: false, // Default config modal visibility
-    // showLeftPanel: true, // Removed showLeftPanel default
-    showThinking: false, // Default thinking visibility (likely legacy or per-item?)
-    hideAllThinkingDiv: false, // Added flag to hide all thinking divs globally
-  }
+  status: '', // Default status message
+  isProcessing: false, // Default processing state
+  showConfigModal: false, // Default config modal visibility
+  // showLeftPanel: true, // Removed showLeftPanel default
+  showThinking: false, // Default thinking visibility (likely legacy or per-item?)
+  hideAllThinkingDiv: false, // Added flag to hide all thinking divs globally
 });

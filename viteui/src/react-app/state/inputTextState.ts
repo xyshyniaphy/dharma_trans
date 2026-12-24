@@ -1,8 +1,5 @@
-import { atom } from 'recoil';
+import { atom } from 'jotai';
 
-// I am creating a new Recoil atom to manage the global state of the input text.
+// I am creating a new Jotai atom to manage the global state of the input text.
 // This will allow multiple components to share and update the input field's content.
-export const inputTextState = atom<string>({
-  key: 'inputTextState', // unique ID (with respect to other atoms/selectors)
-  default: '', // default value (aka initial value)
-});
+export const inputTextState = atom<string>(''); // default value (aka initial value)

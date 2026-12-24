@@ -1,11 +1,8 @@
-import { atom, useRecoilState } from 'recoil';
+import { atom, useAtom } from 'jotai';
 import { MODELS, OpenRouterModel } from './filterModels';
 
-const modelsStateAtom = atom<OpenRouterModel[]>({
-  key: 'modelsState',
-  default: MODELS,
-});
+const modelsStateAtom = atom<OpenRouterModel[]>(MODELS);
 
 export const useModelsState = () => {
-  return useRecoilState(modelsStateAtom);
+  return useAtom(modelsStateAtom);
 };

@@ -1,5 +1,4 @@
-import { useRecoilState } from 'recoil';
-import { atom } from 'recoil';
+import { atom, useAtom } from 'jotai';
 import { Translation } from '../interface/translation_interface';
 import { openDB } from '../utils/db_util';
 
@@ -72,17 +71,14 @@ const deleteTranslation = async (translateId: string): Promise<void> => {
   });
 };
 
-// Recoil atom for the translation history state
-const transHistoryAtom = atom<Array<Translation>>({
-  key: 'transHistoryState',
-  default: []
-});
+// Jotai atom for the translation history state
+const transHistoryAtom = atom<Array<Translation>>([]);
 
 // Custom hook for managing translation history
 export const useTransHistory = () => {
-  const [transHistory, setTransHistory] = useRecoilState(transHistoryAtom);
+  const [transHistory, setTransHistory] = useAtom(transHistoryAtom);
 
-  // Fetches translations and updates Recoil state
+  // Fetches translations and updates Jotai state
   const getTranslations = async (translationIds: string[]) => {
     try {
       if(!translationIds || translationIds.length === 0) {
@@ -102,13 +98,13 @@ export const useTransHistory = () => {
     }
   };
 
-  // Inserts a new translation into Recoil state and IndexedDB
+  // Inserts a new translation into Jotai state and IndexedDB
   const insertTransHistory = async (translation: Translation) => {
     try {
       // Ensure default expansion state is set before inserting
       const translationToInsert = { ...translation, isThinkingExpanded: translation.isThinkingExpanded ?? false };
       await upsertTranslation(translationToInsert);
-      // Add to Recoil state and re-sort
+      // Add to Jotai state and re-sort
       setTransHistory(prev => [...prev, translationToInsert].sort((a, b) => b.timestamp - a.timestamp));
     } catch (error) {
       console.error('Error inserting translation:', error);
@@ -117,11 +113,11 @@ export const useTransHistory = () => {
     }
   };
 
-  // Deletes a translation from Recoil state and IndexedDB
+  // Deletes a translation from Jotai state and IndexedDB
   const deleteTransHistory = async (translateId: string) => {
     try {
       await deleteTranslation(translateId);
-      // Remove from Recoil state
+      // Remove from Jotai state
       setTransHistory(prev => prev.filter(t => t.translateId !== translateId));
     } catch (error) {
       console.error('Error deleting translation:', error);
@@ -133,10 +129,10 @@ export const useTransHistory = () => {
   // Updates the expansion state of a specific translation
   const updateTranslationExpansionState = async (translateId: string, isExpanded: boolean) => {
     try {
-      // Find the translation in the current Recoil state
+      // Find the translation in the current Jotai state
       const currentTranslation = transHistory.find(t => t.translateId === translateId);
       if (!currentTranslation) {
-          console.warn(`Translation with ID ${translateId} not found in Recoil state.`);
+          console.warn(`Translation with ID ${translateId} not found in Jotai state.`);
           return; // Or fetch from DB if necessary, though it should be in sync
       }
 
@@ -146,7 +142,7 @@ export const useTransHistory = () => {
       // Update IndexedDB first
       await upsertTranslation(updatedTranslation);
 
-      // Update Recoil state
+      // Update Jotai state
       setTransHistory(prev =>
         prev.map(t =>
           t.translateId === translateId ? updatedTranslation : t
