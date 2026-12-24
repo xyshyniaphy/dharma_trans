@@ -104,6 +104,10 @@ const m_processText = async (
       },
       body: JSON.stringify({
         model: currentModel.id,
+        // pin OpenRouter endpoint routing when the model config specifies it (cheapest first)
+        ...(currentModel.routing && currentModel.routing.length > 0
+          ? { provider: { order: currentModel.routing } }
+          : {}),
         messages: [
           {role:'system', content: prompt},
           ...fewShotExamples,

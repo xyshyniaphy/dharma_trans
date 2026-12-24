@@ -27,6 +27,8 @@ interface OpenRouterModel {
         is_moderated: boolean;
     };
     per_request_limits: null;
+    // OpenRouter provider routing: endpoint names tried in order, cheapest first.
+    routing?: string[];
 }
 
 // Model config is embedded in source on purpose — no external config file.
@@ -72,13 +74,14 @@ const MODELS: OpenRouterModel[] = [
     {
         id: 'deepseek/deepseek-v4.1-flash-1214',
         name: 'DeepSeek V4.1 Flash (flash)',
-        description: 'DeepSeek fast tier, 1M context. $0.012/M prompt, $0.12/M completion.',
+        description: 'DeepSeek fast tier, 1M context. $0.02/M prompt, $0.10/M completion via PrimaLabs (cheapest endpoint, Ionstream fallback).',
         created: 1765000000,
         context_length: 1048576,
         architecture: { modality: 'text->text', input_modalities: ['text'], output_modalities: ['text'], tokenizer: 'Other', instruct_type: null },
-        pricing: { prompt: '0.000000012', completion: '0.00000012', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
+        pricing: { prompt: '0.00000002', completion: '0.0000001', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0.000000018', input_cache_write: '0' },
         top_provider: { context_length: 1048576, max_completion_tokens: 65536, is_moderated: false },
         per_request_limits: null,
+        routing: ['PrimaLabs', 'Ionstream'],
     },
     {
         id: 'thinkingmachines/inkling-2-mini',
@@ -101,6 +104,18 @@ const MODELS: OpenRouterModel[] = [
         pricing: { prompt: '0.00000003', completion: '0.00000012', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
         top_provider: { context_length: 524288, max_completion_tokens: 65536, is_moderated: false },
         per_request_limits: null,
+    },
+    {
+        id: 'tencent/hy4.1-flash',
+        name: 'Tencent Hy4.1 Flash (flash)',
+        description: 'Tencent Hunyuan 4.1 flash, 1M context. $0.035/M prompt, $0.1405/M completion via Tencent first-party endpoint (50% off, DeepInfra fallback).',
+        created: 1766500000,
+        context_length: 1048576,
+        architecture: { modality: 'text->text', input_modalities: ['text'], output_modalities: ['text'], tokenizer: 'Other', instruct_type: null },
+        pricing: { prompt: '0.000000035', completion: '0.0000001405', request: '0', image: '0', web_search: '0', internal_reasoning: '0', input_cache_read: '0', input_cache_write: '0' },
+        top_provider: { context_length: 1048576, max_completion_tokens: 65536, is_moderated: false },
+        per_request_limits: null,
+        routing: ['Tencent', 'DeepInfra'],
     },
     {
         id: 'mistralai/mistral-5-nano',
