@@ -62,8 +62,9 @@ function calculateTotalPrice(completionData: CompletionData, modelInfo: OpenRout
         completionPrice = 0.0;
     }
 
-    const promptCost: number = (promptTokens / 1000) * promptPrice;
-    const completionCost: number = (completionTokens / 1000) * completionPrice;
+    // OpenRouter pricing strings are per-token, so cost = tokens x per-token price.
+    const promptCost: number = promptTokens * promptPrice;
+    const completionCost: number = completionTokens * completionPrice;
 
     const totalPrice: number = promptCost + completionCost;
     return totalPrice;
